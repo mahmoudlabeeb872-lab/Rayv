@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAYV | Streetwear & Comfort</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --beige: #efe6d8;
+    --sand: #d9c8ad;
+    --brown: #3b2a1e;
+    --accent: #c4501b;
+    --dark: #1b1410;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; background: var(--beige); color: var(--brown); }
+  a { text-decoration: none; color: inherit; }
+
+  /* ---------- Header ---------- */
+  header { display: flex; justify-content: space-between; align-items: center; padding: 18px 6%; position: sticky; top: 0; background: rgba(239,230,216,0.95); backdrop-filter: blur(8px); z-index: 20; border-bottom: 1px solid var(--sand); }
+  nav a { margin-left: 26px; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; }
+  nav a:hover { color: var(--accent); }
+
+  /* ---------- Animated Logo ---------- */
+  .logo { font-family: 'Syne', sans-serif; font-size: 34px; font-weight: 800; display: flex; letter-spacing: 2px; cursor: pointer; }
+  .logo span { display: inline-block; transition: transform .3s; }
+  .logo .r { animation: bounce 2.4s ease-in-out infinite; }
+  .logo .a { animation: tilt 3s ease-in-out infinite; color: var(--accent); }
+  .logo .y { animation: flip 3.6s ease-in-out infinite; }
+  .logo .v { animation: bounce 2.8s ease-in-out infinite .4s; color: var(--accent); transform-origin: bottom; }
+  .logo:hover span { transform: scale(1.3) rotate(-8deg); }
+  @keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+  @keyframes tilt { 0%,100% { transform: rotate(-8deg); } 50% { transform: rotate(10deg); } }
+  @keyframes flip { 0%,70%,100% { transform: rotateY(0); } 85% { transform: rotateY(180deg); } }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: 100px 6% 90px; background: linear-gradient(160deg, var(--beige) 0%, var(--sand) 100%); text-align: center; position: relative; overflow: hidden; }
+  .hero::before { content: 'RAYV'; position: absolute; font-family: 'Syne', sans-serif; font-weight: 800; font-size: 32vw; color: rgba(59,42,30,0.05); top: 50%; left: 50%; transform: translate(-50%,-50%); white-space: nowrap; pointer-events: none; }
+  .tag { display: inline-block; background: var(--brown); color: var(--beige); padding: 7px 18px; border-radius: 30px; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 26px; }
+  .hero h1 { font-family: 'Syne', sans-serif; font-size: clamp(38px, 7vw, 76px); line-height: 1.05; margin-bottom: 22px; position: relative; }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero p { max-width: 640px; margin: 0 auto 38px; font-size: 18px; line-height: 1.7; position: relative; }
+  .btn { display: inline-block; background: var(--accent); color: #fff; padding: 15px 38px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; font-size: 13px; border-radius: 50px; border: none; cursor: pointer; transition: transform .2s, box-shadow .2s; position: relative; }
+  .btn:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(196,80,27,0.35); }
+  .btn.dark { background: var(--brown); }
+
+  /* ---------- Her section ---------- */
+  .for-her { background: var(--brown); color: var(--beige); padding: 80px 6%; text-align: center; }
+  .for-her h2 { font-family: 'Syne', sans-serif; font-size: clamp(28px, 4vw, 44px); margin-bottom: 18px; }
+  .for-her > p { max-width: 680px; margin: 0 auto 46px; font-size: 17px; line-height: 1.8; opacity: .85; }
+  .perks { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 22px; max-width: 1000px; margin: 0 auto; }
+  .perk { background: rgba(239,230,216,0.08); border: 1px solid rgba(239,230,216,0.2); border-radius: 16px; padding: 28px 20px; }
+  .perk b { display: block; font-family: 'Syne', sans-serif; font-size: 20px; color: var(--sand); margin-bottom: 8px; }
+  .perk span { font-size: 14px; opacity: .8; line-height: 1.6; }
+
+  /* ---------- Products ---------- */
+  section.products { padding: 90px 6%; }
+  section.products.alt { background: #e6dac7; }
+  .products h2 { font-family: 'Syne', sans-serif; font-size: clamp(26px, 4vw, 40px); margin-bottom: 8px; }
+  .products .sub { opacity: .7; margin-bottom: 40px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 28px; }
+  .card { background: #fff; border-radius: 18px; overflow: hidden; transition: transform .3s, box-shadow .3s; box-shadow: 0 4px 14px rgba(59,42,30,0.08); }
+  .card:hover { transform: translateY(-8px); box-shadow: 0 16px 34px rgba(59,42,30,0.18); }
+  .card img { width: 100%; height: 310px; object-fit: cover; display: block; background: var(--sand); }
+  .card .info { padding: 18px 20px 22px; }
+  .card h3 { font-size: 17px; margin-bottom: 6px; }
+  .card .price { color: var(--accent); font-weight: 700; font-size: 18px; margin-bottom: 14px; }
+  .card .btn { width: 100%; text-align: center; padding: 12px; }
+
+  /* ---------- Quick Order Form ---------- */
+  .order { padding: 90px 6%; background: var(--dark); color: var(--beige); }
+  .order-box { max-width: 560px; margin: 0 auto; }
+  .order h2 { font-family: 'Syne', sans-serif; font-size: clamp(26px, 4vw, 38px); text-align: center; margin-bottom: 8px; }
+  .order .sub { text-align: center; opacity: .7; margin-bottom: 30px; }
+  .mic { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; background: var(--accent); color: #fff; border: none; border-radius: 50px; padding: 16px; font-size: 15px; font-weight: 700; cursor: pointer; margin-bottom: 8px; transition: background .2s; }
+  .mic.listening { background: #b3261e; animation: pulse 1s infinite; }
+  @keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(179,38,30,.6); } 50% { box-shadow: 0 0 0 14px rgba(179,38,30,0); } }
+  .hint { text-align: center; font-size: 13px; opacity: .6; margin-bottom: 26px; min-height: 18px; }
+  .order label { display: block; font-size: 13px; margin-bottom: 6px; opacity: .8; }
+  .order input, .order select { width: 100%; padding: 14px 16px; border-radius: 12px; border: 1px solid #4a3a2e; background: #2a2018; color: var(--beige); font-size: 15px; margin-bottom: 18px; font-family: inherit; }
+  .order input:focus, .order select:focus { outline: 2px solid var(--accent); }
+  .order .btn { width: 100%; text-align: center; padding: 16px; font-size: 14px; }
+
+  footer { text-align: center; padding: 40px 6%; font-size: 13px; background: var(--dark); color: var(--sand); border-top: 1px solid #3a2c22; }
+  .socials a { margin: 0 10px; font-weight: 600; }
+  .socials a:hover { color: var(--accent); }
+
+  @media (max-width: 600px) { nav a { margin-left: 14px; font-size: 11px; } .logo { font-size: 28px; } }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="#top" class="logo" id="top" aria-label="RAYV">
+    <span class="r">R</span><span class="a">A</span><span class="y">Y</span><span class="v">V</span>
+  </a>
+  <nav>
+    <a href="#her">Her</a>
+    <a href="#him">Him</a>
+    <a href="#order">Quick Order</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="tag">Streetwear &middot; Made for Comfort</div>
+  <h1>Made to move <em>with you.</em></h1>
+  <p>RAYV was created for women who want to feel good in what they wear. Soft tops, half-stomach cuts and oversized wear designed around everything you actually need, so you can feel comfortable, confident and completely yourself.</p>
+  <a href="#her" class="btn">Shop For Her</a>
+  <a href="#him" class="btn dark" style="margin-left:10px;">Shop For Him</a>
+</div>
+
+<div class="for-her">
+  <h2>Designed around her comfort.</h2>
+  <p>Every piece starts with one question: will she feel at ease in this? From the fit to the fabric, RAYV is built to take care of you through your whole day.</p>
+  <div class="perks">
+    <div class="perk"><b>Tops</b><span>Soft, stretchy and made to layer under anything.</span></div>
+    <div class="perk"><b>Half Stomach</b><span>Cropped cuts that stay in place and keep you covered, your way.</span></div>
+    <div class="perk"><b>Oversized Wear</b><span>Relaxed, roomy fits for days when comfort comes first.</span></div>
+  </div>
+</div>
+
+<section class="products" id="her">
+  <h2>For Her &middot; Under Shirts</h2>
+  <p class="sub">Soft. Stretchy. Everyday essentials.</p>
+  <div class="grid">
+
+    <!-- منتج 1: غيّر الصورة والاسم والسعر واللينك -->
+    <div class="card">
+      <img src="https://via.placeholder.com/400x500/d9c8ad/3b2a1e?text=RAYV" alt="Under Shirt Black">
+      <div class="info">
+        <h3>Under Shirt - Black</h3>
+        <div class="price">EGP 300</div>
+        <a class="btn" href="#order" onclick="pickProduct('Under Shirt - Black')">Order Now</a>
+      </div>
+    </div>
+
+    <!-- منتج 2 -->
+    <div class="card">
+      <img src="https://via.placeholder.com/400x500/d9c8ad/3b2a1e?text=RAYV" alt="Under Shirt White">
+      <div class="info">
+        <h3>Under Shirt - White</h3>
+        <div class="price">EGP 300</div>
+        <a class="btn" href="#order" onclick="pickProduct('Under Shirt - White')">Order Now</a>
+      </div>
+    </div>
+
+    <!-- منتج 3 -->
+    <div class="card">
+      <img src="https://via.placeholder.com/400x500/d9c8ad/3b2a1e?text=RAYV" alt="Under Shirt Beige">
+      <div class="info">
+        <h3>Under Shirt - Beige</h3>
+        <div class="price">EGP 300</div>
+        <a class="btn" href="#order" onclick="pickProduct('Under Shirt - Beige')">Order Now</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="products alt" id="him">
+  <h2>For Him &middot; Oversized Tees</h2>
+  <p class="sub">Loose fit. Heavy cotton. Street ready.</p>
+  <div class="grid">
+
+    <!-- منتج 1 -->
+    <div class="card">
+      <img src="https://via.placeholder.com/400x500/3b2a1e/efe6d8?text=RAYV" alt="Oversized Tee Black">
+      <div class="info">
+        <h3>Oversized Tee - Black</h3>
+        <div class="price">EGP 450</div>
+        <a class="btn" href="#order" onclick="pickProduct('Oversized Tee - Black')">Order Now</a>
+      </div>
+    </div>
+
+    <!-- منتج 2 -->
+    <div class="card">
+      <img src="https://via.placeholder.com/400x500/3b2a1e/efe6d8?text=RAYV" alt="Oversized Tee White">
+      <div class="info">
+        <h3>Oversized Tee - White</h3>
+        <div class="price">EGP 450</div>
+        <a class="btn" href="#order" onclick="pickProduct('Oversized Tee - White')">Order Now</a>
+      </div>
+    </div>
+
+    <!-- منتج 3 -->
+    <div class="card">
+      <img src="https://via.placeholder.com/400x500/3b2a1e/efe6d8?text=RAYV" alt="Oversized Tee Grey">
+      <div class="info">
+        <h3>Oversized Tee - Grey</h3>
+        <div class="price">EGP 450</div>
+        <a class="btn" href="#order" onclick="pickProduct('Oversized Tee - Grey')">Order Now</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="order" id="order">
+  <div class="order-box">
+    <h2>Quick Order</h2>
+    <p class="sub">One step. Tap the mic and just say your details.</p>
+
+    <button class="mic" id="micBtn" type="button">&#127908; Tap &amp; Speak Your Details</button>
+    <div class="hint" id="hint">Say: "My name is Sara, my phone is 0100..., my address is ..."</div>
+
+    <form id="orderForm">
+      <label for="product">Product</label>
+      <select id="product" required>
+        <option>Under Shirt - Black</option>
+        <option>Under Shirt - White</option>
+        <option>Under Shirt - Beige</option>
+        <option>Oversized Tee - Black</option>
+        <option>Oversized Tee - White</option>
+        <option>Oversized Tee - Grey</option>
+      </select>
+
+      <label for="size">Size</label>
+      <select id="size" required>
+        <option>S</option><option>M</option><option>L</option><option>XL</option>
+      </select>
+
+      <label for="name">Full Name</label>
+      <input id="name" type="text" required placeholder="Your name">
+
+      <label for="phone">Phone Number</label>
+      <input id="phone" type="tel" required placeholder="01xxxxxxxxx">
+
+      <label for="address">Address</label>
+      <input id="address" type="text" required placeholder="Street, building, city">
+
+      <button class="btn" type="submit">Send My Order</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="socials">
+    <!-- غيّر اللينكات دي للينكاتك -->
+    <a href="https://instagram.com/YOUR-HANDLE" target="_blank">Instagram</a>
+    <a href="https://wa.me/YOUR-NUMBER" target="_blank">WhatsApp</a>
+  </div>
+  <p style="margin-top:16px;">&copy; 2026 RAYV. All rights reserved.</p>
+</footer>
+
+<script>
+  // ====== اضبط رقم الواتساب هنا (بالكود الدولي بدون + أو صفرين)، مثال: 201001234567 ======
+  const WHATSAPP_NUMBER = "201000000000";
+
+  function pickProduct(name) {
+    document.getElementById('product').value = name;
+  }
+
+  // ====== Send order to WhatsApp ======
+  document.getElementById('orderForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const msg =
+      "New RAYV order%0A" +
+      "Product: " + encodeURIComponent(document.getElementById('product').value) + "%0A" +
+      "Size: " + encodeURIComponent(document.getElementById('size').value) + "%0A" +
+      "Name: " + encodeURIComponent(document.getElementById('name').value) + "%0A" +
+      "Phone: " + encodeURIComponent(document.getElementById('phone').value) + "%0A" +
+      "Address: " + encodeURIComponent(document.getElementById('address').value);
+    window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + msg, "_blank");
+  });
+
+  // ====== Voice fill ======
+  const micBtn = document.getElementById('micBtn');
+  const hint = document.getElementById('hint');
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  if (!SR) {
+    micBtn.style.display = 'none';
+    hint.textContent = 'Voice fill works on Chrome. Please type your details below.';
+  } else {
+    const rec = new SR();
+    rec.lang = 'en-US';          // غيّرها لـ ar-EG لو عايز العميل يتكلم بالعربي
+    rec.interimResults = false;
+    let listening = false;
+
+    micBtn.addEventListener('click', function () {
+      if (listening) { rec.stop(); return; }
+      rec.start();
+    });
+    rec.onstart = function () {
+      listening = true;
+      micBtn.classList.add('listening');
+      micBtn.innerHTML = '&#9209; Listening... tap to stop';
+    };
+    rec.onend = function () {
+      listening = false;
+      micBtn.classList.remove('listening');
+      micBtn.innerHTML = '&#127908; Tap &amp; Speak Your Details';
+    };
+    rec.onerror = function () {
+      hint.textContent = 'Could not hear you. Please try again or type below.';
+    };
+    rec.onresult = function (event) {
+      const text = event.results[0][0].transcript;
+      hint.textContent = 'Heard: "' + text + '"';
+      fillFromSpeech(text);
+    };
+  }
+
+  // Looks for: "name is ...", "phone is ...", "address is ..."
+  function fillFromSpeech(text) {
+    const t = text.replace(/\s+/g, ' ');
+    const name = t.match(/name is (.+?)(?= (my )?(phone|number|address)|$)/i);
+    const phone = t.match(/(?:phone|number)(?: number)? is ([\d\s]+)/i);
+    const address = t.match(/address is (.+)$/i);
+    if (name) document.getElementById('name').value = name[1].trim();
+    if (phone) document.getElementById('phone').value = phone[1].replace(/\s/g, '');
+    if (address) document.getElementById('address').value = address[1].trim();
+  }
+</script>
+
+</body>
+</html>
